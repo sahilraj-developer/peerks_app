@@ -7,10 +7,11 @@ type OnboardingStepProps = {
   helper?: string;
   buttonLabel?: string;
   onContinue: () => void;
+  onGoogleSignIn?: () => void;
   isDark?: boolean;
 };
 
-export default function OnboardingStep({ title, subtitle, helper, buttonLabel = 'Continue', onContinue, isDark = true }: OnboardingStepProps) {
+export default function OnboardingStep({ title, subtitle, helper, buttonLabel = 'Continue', onContinue, onGoogleSignIn, isDark = true }: OnboardingStepProps) {
   const bgStyle = isDark ? styles.darkContainer : styles.lightContainer;
   const textColor = isDark ? '#fff' : '#111';
 
@@ -24,6 +25,11 @@ export default function OnboardingStep({ title, subtitle, helper, buttonLabel = 
         <Pressable style={styles.button} onPress={onContinue}>
           <Text style={styles.buttonText}>{buttonLabel}</Text>
         </Pressable>
+        {onGoogleSignIn && (
+          <Pressable style={styles.googleButton} onPress={onGoogleSignIn}>
+            <Text style={styles.googleButtonText}>Continue with Google</Text>
+          </Pressable>
+        )}
       </View>
     </SafeAreaView>
   );
@@ -39,4 +45,6 @@ const styles = StyleSheet.create({
   helper: { marginTop: 10, fontSize: 14, color: '#cfcfcf' },
   button: { marginTop: 24, backgroundColor: '#fff', borderRadius: 24, paddingVertical: 14, alignItems: 'center' },
   buttonText: { color: '#000', fontWeight: '700' },
+  googleButton: { marginTop: 12, backgroundColor: '#4285F4', borderRadius: 24, paddingVertical: 14, alignItems: 'center' },
+  googleButtonText: { color: '#fff', fontWeight: '700' },
 });

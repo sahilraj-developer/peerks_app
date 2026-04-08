@@ -12,14 +12,24 @@ const SplashOne = ({ navigation }: { navigation: any }) => (
   <OnboardingStep subtitle="PEERKS" title="NOT EVERYONE GETS IT" onContinue={() => navigation.navigate('Splash2')} buttonLabel="Continue" />
 );
 
-const SplashTwo = ({ navigation }: { navigation: any }) => (
-  <OnboardingStep
-    subtitle="PEERKS"
-    title="By tapping 'Create account' or 'Sign in' you agree to our Terms. Learn how we process your data in our Privacy Policy and Cookies Policy."
-    onContinue={() => navigation.navigate('Splash3')}
-    buttonLabel="Continue"
-  />
-);
+const SplashTwo = ({ navigation }: { navigation: any }) => {
+  const { handleGoogleSignup } = useContext(AppContext);
+
+  return (
+    <OnboardingStep
+      subtitle="PEERKS"
+      title="By tapping 'Create account' or 'Sign in' you agree to our Terms. Learn how we process your data in our Privacy Policy and Cookies Policy."
+      onContinue={() => navigation.navigate('Splash3')}
+      buttonLabel="Continue"
+      onGoogleSignIn={async () => {
+        const success = await handleGoogleSignup();
+        if (success) {
+          navigation.replace('Home');
+        }
+      }}
+    />
+  );
+};
 
 const SplashThree = ({ navigation }: { navigation: any }) => (
   <OnboardingStep subtitle="WELCOME TO THE CLUB" title="live the moment. earn rewards." onContinue={() => navigation.navigate('Permissions')} />

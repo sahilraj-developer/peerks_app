@@ -27,6 +27,7 @@ type AppContextType = {
   username: string;
   setUsername: (value: string) => void;
   handleGuestSignup: () => Promise<void>;
+  handleGoogleSignup: () => Promise<boolean | void>;
   loadHomeData: () => Promise<void>;
 };
 
@@ -50,6 +51,7 @@ export const AppContext = React.createContext<AppContextType>({
   username: '',
   setUsername: noop,
   handleGuestSignup: async () => {},
+  handleGoogleSignup: async () => {},
   loadHomeData: async () => {},
 });
 

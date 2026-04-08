@@ -3,12 +3,17 @@ import { Alert, StatusBar, StyleSheet, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { enableScreens } from 'react-native-screens';
 import axios from 'axios';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import RootNavigator from './src/navigation/RootNavigator';
 import AppContextProvider from './src/context/AppContext';
 import type { GiftCardDto } from './src/context/AppContext';
 import { API_BASE } from './src/config/api';
 
 enableScreens();
+
+GoogleSignin.configure({
+  webClientId: 'fd9f29df-309b-4418-8144-f99422d4b10c',
+});
 
 type UserProfile = {
   id: string;
@@ -77,6 +82,26 @@ export default function App() {
     }
   };
 
+  const handleGoogleSignup = async () => {
+    setIsBusy(true);
+    try {
+      await GoogleSignin.hasPlayServices();
+      const userInfo: any = await GoogleSignin.signIn();
+      const idToken = userInfo.idToken || userInfo?.data?.idToken;
+
+      const response = await axios.post(`${API_BASE}/auth/google`, { idToken });
+
+      setToken(response.data.token);
+      setUser(response.data.user);
+      return true;
+    } catch (error: any) {
+      Alert.alert('Google Sign in failed', error.response?.data?.message || error.message);
+      return false;
+    } finally {
+      setIsBusy(false);
+    }
+  };
+
   return (
     <AppContextProvider
       value={{
@@ -95,6 +120,7 @@ export default function App() {
         username,
         setUsername,
         handleGuestSignup,
+        handleGoogleSignup,
         loadHomeData,
         giftCards,
         setGiftCards,
